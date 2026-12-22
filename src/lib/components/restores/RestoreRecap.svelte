@@ -27,7 +27,7 @@
 </script>
 
 {#if backup && engineMeta}
-    <div class="alert mb-2" class:bg-base-100={contrasted} role="alert">
+    <div class={['alert mb-2', { 'bg-base-100': contrasted }]} role="alert">
         <div>
             <h3 class="font-bold">Source</h3>
             <div>Job: {sourceJobName}</div>
@@ -45,7 +45,7 @@
     </div>
 {/if}
 
-<div class="alert" class:bg-base-100={contrasted} role="alert">
+<div class={['alert', { 'bg-base-100': contrasted }]} role="alert">
     <div>
         <h3 class="font-bold">Destination</h3>
         <div>

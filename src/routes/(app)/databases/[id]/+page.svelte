@@ -148,9 +148,7 @@
     <InputContainer label="Engine">
         <div class="flex gap-2">
             {#each ENGINE_META_ENTRIES as [ engineId, engine ] (engineId)}
-                <div class="w-32 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2"
-                     class:border-primary={selectedEngine === engineId}
-                     class:border-transparent={selectedEngine !== engineId}
+                <div class={['w-32 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2', { 'border-primary': selectedEngine === engineId, 'border-transparent': selectedEngine !== engineId }]}
                      role="button"
                      tabindex="0"
                      onclick={() => {
@@ -202,10 +200,7 @@
     {/if}
 
     <div class="flex gap-2">
-        <button class="btn flex-1"
-                class:btn-error={databaseConnectionStatus === 'error'}
-                class:btn-info={databaseConnectionStatus === 'untested'}
-                class:btn-success={databaseConnectionStatus === 'success'}
+        <button class={['btn flex-1', { 'btn-error': databaseConnectionStatus === 'error', 'btn-info': databaseConnectionStatus === 'untested', 'btn-success': databaseConnectionStatus === 'success' }]}
                 disabled={isConnectionTesting}
                 onclick={testDbConnection}
                 type="button">

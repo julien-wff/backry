@@ -7,11 +7,9 @@
 
 <div class="toast">
     {#each toasts.toasts as toast (toast.id)}
-        <div class="alert w-96"
+        <div class={['alert w-96', { 'alert-error': toast.type === 'error', 'alert-success': toast.type === 'success' }]}
              animate:flip={{duration: 300}}
-             out:fade={{duration: 100}}
-             class:alert-error={toast.type === 'error'}
-             class:alert-success={toast.type === 'success'}>
+             out:fade={{duration: 100}}>
 
             {#if toast.type === 'error'}
                 <OctagonAlert class="w-6 h-6"/>

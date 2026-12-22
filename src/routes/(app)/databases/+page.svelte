@@ -37,8 +37,8 @@
         {/each}
     {:else}
         {#each data.databasesByEngine as { engine }}
-            {@const meta = ENGINES_META[engine]}
-            {@const databases = data.databases.filter(db => db.engine === engine)}
+            {let meta = $derived(ENGINES_META[engine])}
+            {let databases = $derived(data.databases.filter(db => db.engine === engine))}
 
             {#if databases.length > 0}
                 <div class="grid grid-cols-1 gap-2">

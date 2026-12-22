@@ -35,9 +35,7 @@
 <InputContainer label="Engines ({areAllEnginesSelected ? 'all' : enginesFilter.length})">
     <div class="flex gap-2">
         {#each ENGINE_META_ENTRIES as [ engineId, engine ] (engineId)}
-            <button class="w-32 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2"
-                    class:border-primary={enginesFilter.includes(engineId)}
-                    class:border-transparent={!enginesFilter.includes(engineId)}
+            <button class={['w-32 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2', { 'border-primary': enginesFilter.includes(engineId), 'border-transparent': !enginesFilter.includes(engineId) }]}
                     type="button"
                     onclick={() => toggleEngine(engineId)}>
                 <img alt="{engine.displayName} logo" class="w-8 h-8" src={engine.icon}/>

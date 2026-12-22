@@ -31,16 +31,9 @@
 </script>
 
 
-<div class="tooltip grid place-items-center"
-     class:tooltip-error={status === 'error'}
-     class:tooltip-warning={status === 'pruned' || status === 'unhealthy'}
+<div class={['tooltip grid place-items-center', { 'tooltip-error': status === 'error', 'tooltip-warning': status === 'pruned' || status === 'unhealthy' }]}
      data-tip={tooltip}>
-    <div class="badge badge-sm"
-         class:badge-error={status === 'error'}
-         class:badge-info={status === 'running'}
-         class:badge-neutral={status === 'inactive'}
-         class:badge-success={status === 'active' || status === 'success'}
-         class:badge-warning={status === 'pruned' || status === 'unhealthy'}>
+    <div class={['badge badge-sm', { 'badge-error': status === 'error', 'badge-info': status === 'running', 'badge-neutral': status === 'inactive', 'badge-success': status === 'active' || status === 'success', 'badge-warning': status === 'pruned' || status === 'unhealthy' }]}>
         <Icon class="w-4 h-4"/>
         {STATUS_MAPPING[status].label}
     </div>

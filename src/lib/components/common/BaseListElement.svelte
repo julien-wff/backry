@@ -77,9 +77,8 @@
         <div class="flex gap-2">
             {#if editHref}
                 <a href={disabled ? null : editHref}
-                   class="btn btn-sm btn-primary"
-                   aria-disabled={disabled}
-                   class:btn-disabled={disabled}>
+                   class={['btn btn-sm btn-primary', { 'btn-disabled': disabled }]}
+                   aria-disabled={disabled}>
                     <Pencil class="h-4 w-4"/>
                     Edit
                 </a>
@@ -87,9 +86,8 @@
 
             {#if detailsHref}
                 <a href={disabled ? null : detailsHref}
-                   class="btn btn-sm btn-primary"
-                   aria-disabled={disabled}
-                   class:btn-disabled={disabled}>
+                   class={['btn btn-sm btn-primary', { 'btn-disabled': disabled }]}
+                   aria-disabled={disabled}>
                     <CircleArrowRight class="h-4 w-4"/>
                     Details
                 </a>
@@ -115,7 +113,7 @@
             {/if}
 
             {#if healthBtnHref}
-                <a class="btn btn-success btn-sm" href={healthBtnHref} class:btn-disabled={disabled}>
+                <a class={['btn btn-success btn-sm', { 'btn-disabled': disabled }]} href={healthBtnHref}>
                     <HeartPulse class="w-4 h-4"/>
                     {healthBtnMessage ?? 'Health'}
                 </a>

@@ -204,17 +204,13 @@
     {#if !data.storage}
         <InputContainer label="Repository">
             <div class="flex gap-2">
-                <button class="flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2 text-center"
-                        class:border-primary={!isExistingRepository}
-                        class:border-transparent={isExistingRepository}
+                <button class={['flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2 text-center', { 'border-primary': !isExistingRepository, 'border-transparent': isExistingRepository }]}
                         onclick={() => handleRepoModeSwitch(false)}
                         type="button">
                     <PackageOpen size={24}/>
                     New repository
                 </button>
-                <button class="flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2 text-center"
-                        class:border-primary={isExistingRepository}
-                        class:border-transparent={!isExistingRepository}
+                <button class={['flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2 text-center', { 'border-primary': isExistingRepository, 'border-transparent': !isExistingRepository }]}
                         onclick={() => handleRepoModeSwitch(true)}
                         type="button">
                     <ArchiveRestore size={24}/>

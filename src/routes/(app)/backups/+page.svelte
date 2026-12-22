@@ -26,7 +26,7 @@
     }
 
     let { data }: Props = $props();
-    
+
     const initialData = untrack(() => data);
     let runsData = $state(initialData.runsData);
     let knownBackupIds = $state(new Set(initialData.runsData.runs.flatMap(run => run.backups.map(backup => backup.id))));
@@ -86,9 +86,7 @@
     </div>
 {/if}
 
-<a class="btn btn-primary btn-soft"
-   class:btn-disabled={runsData.nextPageCursor === null}
-   class:hidden={runsData.runs.length === 0}
+<a class={['btn btn-primary btn-soft', { 'btn-disabled': runsData.nextPageCursor === null, 'hidden': runsData.runs.length === 0 }]}
    data-sveltekit-reset={false}
    href="backups/all?{page.url.searchParams}"
    role="button">

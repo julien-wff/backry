@@ -98,8 +98,8 @@
     {:else}
         <div class="flex flex-col gap-1">
             {#each snapshots as snapshot}
-                {@const jobId = snapshot.tags.find(t => t.startsWith('jobId:'))?.replace('jobId:', '')}
-                {@const dbId = snapshot.tags.find(t => t.startsWith('dbId:'))?.replace('dbId:', '')}
+                {let jobId = $derived(snapshot.tags.find(t => t.startsWith('jobId:'))?.replace('jobId:', ''))}
+                {let dbId = $derived(snapshot.tags.find(t => t.startsWith('dbId:'))?.replace('dbId:', ''))}
 
                 <div class="mb-1 flex flex-row items-center gap-2 p-2 bg-base-100 rounded-box">
                     <div class="flex-1">

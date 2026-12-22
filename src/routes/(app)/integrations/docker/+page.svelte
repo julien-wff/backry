@@ -25,7 +25,7 @@
     {/if}
 
     {#each Object.entries(data.containers) as [ engineId, containers ]}
-        {@const engine = ENGINES_META[engineId as keyof typeof ENGINES_META]}
+        {let engine = $derived(ENGINES_META[engineId as keyof typeof ENGINES_META])}
 
         <div>
             <div class="flex items-center gap-2">

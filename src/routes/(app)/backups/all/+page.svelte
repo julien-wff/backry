@@ -172,8 +172,7 @@
 </div>
 
 <button bind:this={bottomElement}
-        class="btn btn-primary btn-soft"
-        class:hidden={runsData.runs.length === 0}
+        class={['btn btn-primary btn-soft', { 'hidden': runsData.runs.length === 0 }]}
         disabled={runsData.nextPageCursor === null}
         onclick={loadMoreRuns}>
     <Plus class="w-4 h-4"/>
