@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=oven/bun:1.4.3-alpine
+ARG BASE_IMAGE=oven/bun:1.5-alpine
 
 
 FROM ${BASE_IMAGE} AS binaries
@@ -6,8 +6,8 @@ FROM ${BASE_IMAGE} AS binaries
 
 ARG TARGETARCH
 
-ARG RESTIC_VERSION=0.19.1
-ARG SHOUTRRR_VERSION=0.22.0
+ARG RESTIC_VERSION=0.20.0
+ARG SHOUTRRR_VERSION=0.27.0
 
 WORKDIR /app
 
@@ -43,15 +43,16 @@ WORKDIR /app
 
 # Some packages have lots of heavy binaries (e.g. mariadb-client, mongodb-tools) that we don't need.
 # Make sure their dependencies are installed, then we copy the binaries from the "binaries" stage.
-RUN apk add --no-cache \
-        # For MongoDB tools
-        krb5-libs \
-        # For MariaDB client
-        mariadb-connector-c \
-        # For MongoDB tools
-        musl \
-        postgresql16-client \
-        sqlite
+RUN echo "@v325 https://dl-cdn.alpinelinux.org/alpine/v3.25/main" >> /etc/apk/repositories && \
+    apk add --no-cache \
+    # For MongoDB tools
+    krb5-libs \
+    # For MariaDB client
+    mariadb-connector-c \
+    # For MongoDB tools
+    musl \
+    postgresql19-client@v325 \
+    sqlite
 
 COPY --from=binaries /app/bin /usr/local/bin/
 
@@ -94,15 +95,16 @@ WORKDIR /app
 
 # Some packages have lots of heavy binaries (e.g. mariadb-client, mongodb-tools) that we don't need.
 # Make sure their dependencies are installed, then we copy the binaries from the "binaries" stage.
-RUN apk add --no-cache \
-        # For MongoDB tools
-        krb5-libs \
-        # For MariaDB client
-        mariadb-connector-c \
-        # For MongoDB tools
-        musl \
-        postgresql16-client \
-        sqlite
+RUN echo "@v325 https://dl-cdn.alpinelinux.org/alpine/v3.25/main" >> /etc/apk/repositories && \
+    apk add --no-cache \
+    # For MongoDB tools
+    krb5-libs \
+    # For MariaDB client
+    mariadb-connector-c \
+    # For MongoDB tools
+    musl \
+    postgresql19-client@v325 \
+    sqlite
 
 COPY --from=binaries /app/bin /usr/local/bin/
 
