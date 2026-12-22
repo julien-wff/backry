@@ -27,20 +27,13 @@ export const addOrUpdateCronJob = (
         `${oldCron ? 'Editing' : 'Adding'} cron job ${id} with cron expression ${cron}`,
     );
 
-    const job = new CronJob(
-        cron,
-        callback,
-        null,
-        true, // start
-        null,
-        null,
-        null,
-        null,
-        null,
-        true, // waitForCompletion (wait for the last execution to finish before starting a new one)
-        null,
-        id, // name
-    );
+    const job = CronJob.from({
+        cronTime: cron,
+        onTick: callback,
+        start: true,
+        waitForCompletion: true,
+        name: id,
+    });
     cronJobs.set(id, job);
 };
 

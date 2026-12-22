@@ -39,9 +39,7 @@
     </h2>
 
     <div>
-        <button class="btn btn-soft w-full mb-2"
-                class:btn-success={autoRefresh}
-                class:btn-warning={!autoRefresh}
+        <button class={['btn btn-soft w-full mb-2', { 'btn-success': autoRefresh, 'btn-warning': !autoRefresh }]}
                 onclick={() => (autoRefresh = !autoRefresh)}
                 type="button">
             <RefreshCw class="w-4 h-4"/>

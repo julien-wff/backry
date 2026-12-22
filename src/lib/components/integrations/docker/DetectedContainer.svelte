@@ -89,10 +89,7 @@
 <div class="mt-1 mb-1 flex flex-row items-center gap-2 p-2 bg-base-100 rounded-box">
     <div class="flex-1">
         <div class="flex flex-row items-center gap-2">
-            <div class="capitalize badge badge-sm"
-                 class:badge-error={container.state.Error}
-                 class:badge-neutral={!container.state.Running && !container.state.Error}
-                 class:badge-success={container.state.Running}>
+            <div class={['capitalize badge badge-sm', { 'badge-error': container.state.Error, 'badge-neutral': !container.state.Running && !container.state.Error, 'badge-success': container.state.Running }]}>
                 {container.state.Status}
             </div>
             <span>
@@ -175,9 +172,7 @@
                 <label class="flex items-center gap-2">
                     <input type="radio"
                            name="hostname"
-                           class="radio radio-sm"
-                           class:radio-primary={hostname.reachable}
-                           class:radio-warning={!hostname.reachable}
+                           class={['radio radio-sm', { 'radio-primary': hostname.reachable, 'radio-warning': !hostname.reachable }]}
                            bind:group={selectedHostName}
                            value="{hostname.host}:{hostname.port}">
                     <span>
@@ -202,9 +197,7 @@
 
     <div class="modal-action">
         <button class="btn">Cancel</button>
-        <button class="btn"
-                class:btn-primary={!selectedHostNameUnreachable}
-                class:btn-warning={selectedHostNameUnreachable}
+        <button class={['btn', { 'btn-primary': !selectedHostNameUnreachable, 'btn-warning': selectedHostNameUnreachable }]}
                 disabled={loading || selectedHostName === null}
                 onclick={redirectToNewDatabase}
                 type="button">

@@ -37,18 +37,16 @@
 <InputContainer label="Databases">
     {#each selection as selectedDb, i (selectedDb.selectionId)}
         <!-- Can only select (non-selected in other databases) and (currently selected on) -->
-        {@const localAvailableDbs = availableDatabases
-            .filter(db => !selectedDatabasesIds.includes(db.id) || selectedDb.databaseId === db.id)
-        }
+        {let localAvailableDbs = $derived(availableDatabases
+            .filter(db => !selectedDatabasesIds.includes(db.id) || selectedDb.databaseId === db.id))}
 
         <fieldset class="relative fieldset bg-base-100 border border-base-300 p-4 rounded-box"
                   animate:flip={{duration: 300}}>
             <legend class="fieldset-legend">Database #{i + 1}</legend>
 
             <div class="absolute right-4 -top-6 flex gap-2">
-                <button type="button" class="btn btn-soft btn-xs"
-                        class:btn-success={selectedDb.enabled}
-                        class:btn-warning={!selectedDb.enabled}
+                <button type="button"
+                        class={['btn btn-soft btn-xs', { 'btn-success': selectedDb.enabled, 'btn-warning': !selectedDb.enabled }]}
                         onclick={() => (selection[i].enabled = !selectedDb.enabled)}>
                     {#if selectedDb.enabled}
                         <Power class="w-3 h-3"/>
@@ -88,8 +86,7 @@
         </fieldset>
     {/each}
 
-    <button class="btn btn-primary btn-sm btn-soft"
-            class:mt-1={selection.length > 0}
+    <button class={['btn btn-primary btn-sm btn-soft', { 'mt-1': selection.length > 0 }]}
             disabled={!canAddDatabases}
             onclick={handleAddDatabase}
             type="button">

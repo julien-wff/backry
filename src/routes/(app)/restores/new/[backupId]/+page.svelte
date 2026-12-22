@@ -69,9 +69,7 @@
     <InputContainer label="Destination">
         <div class="flex gap-2">
             <button aria-pressed={selectedDestination === 'current'}
-                    class="flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2"
-                    class:border-primary={selectedDestination === 'current'}
-                    class:border-transparent={selectedDestination !== 'current'}
+                    class={['flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2', { 'border-primary': selectedDestination === 'current', 'border-transparent': selectedDestination !== 'current' }]}
                     onclick={() => {
                         selectedDestination = 'current';
                     }}
@@ -81,9 +79,7 @@
             </button>
 
             <button aria-pressed={selectedDestination === 'other'}
-                    class="flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2"
-                    class:border-primary={selectedDestination === 'other'}
-                    class:border-transparent={selectedDestination !== 'other'}
+                    class={['flex-1 gap-2 px-4 py-2 flex flex-col items-center bg-base-300 justify-center rounded-lg cursor-pointer border-2', { 'border-primary': selectedDestination === 'other', 'border-transparent': selectedDestination !== 'other' }]}
                     onclick={() => {
                         selectedDestination = 'other';
                     }}

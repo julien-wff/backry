@@ -42,9 +42,7 @@
                         {/if}
                     </span>
                 </div>
-                <span class="status status-lg"
-                      class:status-error={backup.error}
-                      class:status-success={!backup.error}>
+                <span class={['status status-lg', { 'status-error': backup.error, 'status-success': !backup.error }]}>
                 </span>
             </div>
         {/each}

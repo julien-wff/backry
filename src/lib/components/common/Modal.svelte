@@ -126,8 +126,7 @@ Finally, if you've read this far... I'm sorry.
 
 {#if mountedModalIndex === instanceModalIndex}
     <dialog class="modal" bind:this={instanceModalElement} onclose={handleMountedModalClose}>
-        <form class="modal-box"
-              class:max-w-2xl={mountedModalWidth === 'large'}
+        <form class={['modal-box', { 'max-w-2xl': mountedModalWidth === 'large' }]}
               method="dialog">
             {#if mountedModalTitle}
                 <h3 class="font-bold text-lg mb-4">{mountedModalTitle}</h3>

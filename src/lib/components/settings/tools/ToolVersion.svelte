@@ -13,10 +13,10 @@
 {#if cmd || version || error}
     <div class="flex flex-col gap-1">
         <div class="flex items-center gap-2 pl-1">
-            <span class="status" class:status-error={error} class:status-success={version}></span>
+            <span class={['status', { 'status-error': error, 'status-success': version }]}></span>
             <span class="text-nowrap">{name}</span>
             {#if cmd}
-                <div class="tooltip" class:tooltip-error={!cmdResolved}>
+                <div class={['tooltip', { 'tooltip-error': !cmdResolved }]}>
                     <div class="tooltip-content max-w-2xl">
                         {cmdResolved ?? `Cannot resolve "${cmd}" in PATH`}
                     </div>

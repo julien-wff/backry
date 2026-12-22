@@ -15,7 +15,7 @@
 {#snippet elementsListFormatted()}
     <div>
         {#each elements as element, index (element.id)}
-            <span class:line-through={element.disabled}>
+            <span class={{ 'line-through': element.disabled }}>
                 {element.name}
             </span>{index < elements.length - 1 ? ', ' : ''}
         {/each}
@@ -33,7 +33,7 @@
             {@render elementsListFormatted()}
         </div>
         <div>
-            <span class:line-through={elements[0].disabled}>
+            <span class={{ 'line-through': elements[0].disabled }}>
                 {elements[0].name}
             </span>
             + {elements.length - 1} more

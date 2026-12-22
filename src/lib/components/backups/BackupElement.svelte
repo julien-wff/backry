@@ -55,15 +55,12 @@
 
 {#snippet secondaryBtns()}
     {#if !backup.error && backup.dumpSize && !backup.prunedAt}
-        {@const isBigFile = backup.dumpSize > 1e8}
-        <div class="tooltip-warning"
-             class:tooltip={isBigFile}
+        {let isBigFile = $derived(backup.dumpSize > 1e8)}
+        <div class={['tooltip-warning', { 'tooltip': isBigFile }]}
              data-tip="Big file: Backry's RAM usage will increase during download.">
             <a download={backup.fileName}
                href="/api/backups/{backup.id}/download"
-               class="btn btn-sm btn-soft w-full"
-               class:btn-success={!isBigFile}
-               class:btn-warning={isBigFile}>
+               class={['btn btn-sm btn-soft w-full', { 'btn-success': !isBigFile, 'btn-warning': isBigFile }]}>
                 <FileDown class="w-4 h-4"/>
                 Download
             </a>
